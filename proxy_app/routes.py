@@ -52,6 +52,7 @@ log = logging.getLogger("proxy_app.routes")
 
 _PACKAGE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _EXT_CHROME_DIR = os.path.join(_PACKAGE_ROOT, "extensions", "aw-sync-chrome")
+_EXT_AW_CHROME_DIR = os.path.join(_PACKAGE_ROOT, "extensions", "aw-chrome")
 _EXT_IOS_README = os.path.join(_PACKAGE_ROOT, "extensions", "aw-sync-ios", "README.md")
 
 
@@ -617,12 +618,12 @@ def build_app(
                 "cleared": "all" if cleared_all else cleared_total,
                 "browser_reachable": True}
 
-    @app.get("/extensions/chrome.zip")
-    async def download_chrome_extension():
+    def _zip_extension(ext_dir: str, filename: str) -> StreamingResponse:
+        # Non-recursive on purpose: keep extension dirs flat.
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
-            for fname in os.listdir(_EXT_CHROME_DIR):
-                fpath = os.path.join(_EXT_CHROME_DIR, fname)
+            for fname in os.listdir(ext_dir):
+                fpath = os.path.join(ext_dir, fname)
                 if not os.path.isfile(fpath):
                     continue
                 if fname == "popup.js":
@@ -632,8 +633,16 @@ def build_app(
         buf.seek(0)
         return StreamingResponse(
             buf, media_type="application/zip",
-            headers={"Content-Disposition": "attachment; filename=aw-sync-chrome-extension.zip"},
+            headers={"Content-Disposition": f"attachment; filename={filename}"},
         )
+
+    @app.get("/extensions/chrome.zip")
+    async def download_chrome_extension():
+        return _zip_extension(_EXT_CHROME_DIR, "aw-sync-chrome-extension.zip")
+
+    @app.get("/extensions/aw-chrome.zip")
+    async def download_aw_chrome_extension():
+        return _zip_extension(_EXT_AW_CHROME_DIR, "aw-chrome-extension.zip")
 
     @app.get("/extensions/ios-readme")
     async def ios_extension_readme():

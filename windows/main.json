@@ -34,6 +34,11 @@
         },
         {
           "type": "button",
+          "label": "Download AW Chrome extension (.zip, cookie sync + framing)",
+          "action": { "open": "/api/apps/proxy/extensions/aw-chrome.zip" }
+        },
+        {
+          "type": "button",
           "label": "iOS / Safari setup instructions",
           "action": { "open": "/api/apps/proxy/extensions/ios-readme" }
         }
