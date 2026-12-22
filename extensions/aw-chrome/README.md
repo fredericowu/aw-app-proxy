@@ -45,7 +45,7 @@ Developer mode, Load unpacked. Requires Chrome 145+.
 
 ## Verification
 
-Automated: `node --test tests/js` (also run by `tests/test_aw_chrome_extension.py`),
+Automated: `node --test tests/js/framing.test.mjs` (also run by `tests/test_aw_chrome_extension.py`),
 and the zip route tests.
 
 Manual (not run by the author; needs a real Chrome):

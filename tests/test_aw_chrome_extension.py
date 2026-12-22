@@ -27,7 +27,7 @@ def test_framing_js_node_suite():
         if os.environ.get("CI"):
             pytest.fail("node is required to run tests/js/framing.test.mjs in CI")
         pytest.skip("node not installed (local run)")
-    proc = subprocess.run([node, "--test", str(ROOT / "tests" / "js")],
+    proc = subprocess.run([node, "--test", str(ROOT / "tests" / "js" / "framing.test.mjs")],
                           capture_output=True, text=True, timeout=120)
     assert proc.returncode == 0, proc.stdout + proc.stderr
 
