@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "AW",
+  "version": "2.0",
+  "description": "AW browser companion: cookie sync to the AW container Chrome, plus scoped framing for the AW workspace",
+  "minimum_chrome_version": "145",
+  "permissions": ["cookies", "storage", "declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "AW",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png"
+  }
+}
